@@ -1,10 +1,13 @@
-<!DOCTYPE html>
+---
+# Page layout. The text lives in _data/portfolio.yml (edit it at app.pagescms.org).
+---
+{% assign d = site.data.portfolio %}<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Akshal Alex — Portfolio</title>
-  <meta name="description" content="Akshal Alex: first-year Electrical and Electronics Engineering student building software, machine learning and electronics projects." />
+  <title>{{ d.name | escape }} — Portfolio</title>
+  <meta name="description" content="{{ d.page_description | escape }}" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23ff3d7f'/><text x='50' y='70' font-size='60' text-anchor='middle'>⚡</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -128,10 +131,10 @@
     .stat { border: var(--border); border-radius: var(--radius); padding: 22px; box-shadow: 4px 4px 0 var(--ink); }
     .stat { font-weight: 500; }
     .stat b { display: block; font-family: "Archivo Black"; font-size: clamp(1.25rem, 1.2vw + .8rem, 1.7rem); line-height: 1.1; margin-top: 6px; overflow-wrap: anywhere; }
-    .stat:nth-child(1) { background: var(--yellow); }
-    .stat:nth-child(2) { background: var(--pink); }
-    .stat:nth-child(3) { background: var(--mint); }
-    .stat:nth-child(4) { background: var(--violet); color: #fff; }
+    .stat:nth-child(4n+1) { background: var(--yellow); }
+    .stat:nth-child(4n+2) { background: var(--pink); }
+    .stat:nth-child(4n+3) { background: var(--mint); }
+    .stat:nth-child(4n) { background: var(--violet); color: #fff; }
 
     /* Projects */
     .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; }
@@ -172,9 +175,9 @@
     .timeline { display: grid; gap: 22px; }
     .t-item { display: grid; grid-template-columns: 190px 1fr; gap: 26px; align-items: start; }
     .t-date { font-family: "Archivo Black"; border: var(--border); border-radius: 12px; padding: 10px 14px; text-align: center; box-shadow: 4px 4px 0 var(--ink); }
-    .t-item:nth-child(1) .t-date { background: var(--pink); }
-    .t-item:nth-child(2) .t-date { background: var(--yellow); }
-    .t-item:nth-child(3) .t-date { background: var(--mint); }
+    .t-item:nth-child(3n+1) .t-date { background: var(--pink); }
+    .t-item:nth-child(3n+2) .t-date { background: var(--yellow); }
+    .t-item:nth-child(3n) .t-date { background: var(--mint); }
     .t-item h3 { font-size: 1.35rem; margin-bottom: 4px; }
     .t-item .where { font-weight: 700; color: var(--blue); margin-bottom: 8px; }
 
@@ -256,7 +259,7 @@
   <!-- ===================== NAV ===================== -->
   <nav>
     <div class="wrap">
-      <a href="#top" class="logo">akshal<span class="cursor">_</span></a>
+      <a href="#top" class="logo">{{ d.logo | escape }}<span class="cursor">_</span></a>
       <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', document.querySelector('nav ul').classList.toggle('open'))">Menu</button>
       <ul>
         <li><a href="#about">About</a></li>
@@ -272,9 +275,9 @@
   <header class="hero" id="top">
     <div class="wrap">
       <div>
-        <span class="tag"><span class="dot"></span>Open to collaborations</span>
-        <h1>Hi, I'm <span class="hl">Akshal Alex</span>.<br/>I turn ideas into working <span class="under">things.</span></h1>
-        <p class="lead">Electrical and Electronics Engineering student who builds across software and hardware, with a focus on Python, C and machine learning.</p>
+        {% if d.badge and d.badge != "" %}<span class="tag"><span class="dot"></span>{{ d.badge | escape }}</span>{% endif %}
+        <h1>Hi, I'm <span class="hl">{{ d.name | escape }}</span>.<br/>{{ d.headline | escape }} <span class="under">{{ d.headline_underlined | escape }}</span></h1>
+        <p class="lead">{{ d.intro | escape }}</p>
         <div class="ctas">
           <a class="btn" href="#projects">View my work →</a>
           <a class="btn alt" href="#contact">Get in touch</a>
@@ -282,8 +285,8 @@
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="blob b1"><span class="glyph">&lt;<span class="bolt">⚡</span>/&gt;</span></div>
-        <div class="blob b2">✦ CODE ✦ BUILD ✦ SHIP</div>
-        <div class="blob b3">EEE · Year 1</div>
+        <div class="blob b2">{{ d.sticker | escape }}</div>
+        <div class="blob b3">{{ d.pill | escape }}</div>
         <div class="blob b4"></div>
       </div>
     </div>
@@ -291,10 +294,7 @@
 
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span>Python</span><span>C</span><span>C++</span><span>Machine Learning</span>
-      <span>Embedded Systems</span><span>Raspberry Pi</span><span>ESP32</span><span>Git</span>
-      <span>Python</span><span>C</span><span>C++</span><span>Machine Learning</span>
-      <span>Embedded Systems</span><span>Raspberry Pi</span><span>ESP32</span><span>Git</span>
+      {% for i in (1..2) %}{% for word in d.banner %}<span>{{ word | escape }}</span>{% endfor %}{% endfor %}
     </div>
   </div>
 
@@ -304,15 +304,11 @@
       <div class="sec-head reveal"><span class="sec-num">01</span><h2>About me</h2></div>
       <div class="about-grid">
         <div class="card about-text reveal">
-          <p>I'm a <strong>first-year Electrical and Electronics Engineering student</strong> who enjoys building things, whether that's software, electronics or something in between.</p>
-          <p>Most of my work is in <strong>Python and C</strong>, and I'm steadily building depth in <strong>machine learning</strong>. Recently I co-built HoneyGate at a hackathon, a safety layer that lets coding agents work on real files without breaking anything. I also enjoy hardware projects, including a tilt-rotor bicopter with custom flight-controller firmware.</p>
-          <p>I learn best by shipping real projects, and I'm always glad to team up on a hackathon, a hardware build or an open-source project.</p>
+          {{ d.about | markdownify }}
         </div>
         <div class="stats reveal">
-          <div class="stat">Studying<b>EEE</b></div>
-          <div class="stat">Year<b>First</b></div>
-          <div class="stat">Focus<b>Software + ML</b></div>
-          <div class="stat">Open to<b>Collaboration</b></div>
+          {% for s in d.stats %}<div class="stat">{{ s.label | escape }}<b>{{ s.value | escape }}</b></div>
+          {% endfor %}
         </div>
       </div>
     </div>
@@ -323,25 +319,18 @@
     <div class="wrap">
       <div class="sec-head reveal"><span class="sec-num">02</span><h2>Selected projects</h2></div>
       <div class="projects">
-        <!-- Copy one <article> block per project. -->
+        {% for p in d.projects %}
         <article class="project reveal">
-          <div class="thumb" style="background: var(--yellow);"><span>🍯</span></div>
+          <div class="thumb" style="background: var(--{{ p.color | default: 'yellow' }});"><span>{{ p.emoji }}</span></div>
           <div class="body">
-            <span class="proj-kicker">Hackathon · Team DedSec</span>
-            <h3>HoneyGate</h3>
-            <p>An undo button for autonomous coding agents. HoneyGate records a verified checkpoint before every file change, logs each action the agent actually takes, and supports step-by-step rollback or restoring a single file to an earlier version.</p>
-            <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">SQLite</span><span class="chip">Ollama</span></div>
-            <div class="links"><a href="https://github.com/Team-Hackathon-NITCB26/Tathack-DedSec" target="_blank" rel="noopener">Code ↗</a></div>
+            {% if p.category and p.category != "" %}<span class="proj-kicker">{{ p.category | escape }}</span>{% endif %}
+            <h3>{{ p.name | escape }}</h3>
+            <p>{{ p.description | escape }}</p>
+            {% if p.tags and p.tags.size > 0 %}<div class="chips">{% for t in p.tags %}<span class="chip">{{ t | escape }}</span>{% endfor %}</div>{% endif %}
+            {% if p.links and p.links.size > 0 %}<div class="links">{% for l in p.links %}<a href="{{ l.url | escape }}" target="_blank" rel="noopener">{{ l.label | escape }} ↗</a>{% endfor %}</div>{% endif %}
           </div>
         </article>
-        <article class="project reveal">
-          <div class="thumb" style="background: var(--blue);"><span>🛸</span></div>
-          <div class="body">
-            <span class="proj-kicker">Side project · Hardware</span>
-            <h3>Tilt-rotor Bicopter Drone</h3>
-            <p>A tilt-rotor bicopter designed and built from scratch, with the frame, motors, ESCs and flight controller assembled, wired and tuned by hand. Currently developing a custom Betaflight build for a Raspberry Pi Pico 2 flight controller with a directly connected nRF24L01+ receiver.</p>
-            <div class="chips"><span class="chip">C</span><span class="chip">Betaflight</span><span class="chip">Raspberry Pi Pico 2</span><span class="chip">nRF24L01+</span><span class="chip">Arduino / ESP32</span></div>          </div>
-        </article>
+        {% endfor %}
       </div>
     </div>
   </section>
@@ -351,18 +340,12 @@
     <div class="wrap">
       <div class="sec-head reveal"><span class="sec-num">03</span><h2>Skills &amp; tools</h2></div>
       <div class="skills-wrap">
+        {% for g in d.skills %}
         <div class="card skill-card reveal">
-          <h3><i style="background: var(--yellow);">⌨</i>Languages</h3>
-          <ul><li>Python</li><li>C</li><li>C++</li></ul>
+          <h3><i style="background: var(--{{ g.color | default: 'yellow' }});">{{ g.icon }}</i>{{ g.title | escape }}</h3>
+          <ul>{% for item in g.items %}<li>{{ item | escape }}</li>{% endfor %}</ul>
         </div>
-        <div class="card skill-card reveal">
-          <h3><i style="background: var(--pink);">◆</i>Software &amp; ML</h3>
-          <ul><li>Machine Learning</li><li>Git &amp; GitHub</li></ul>
-        </div>
-        <div class="card skill-card reveal">
-          <h3><i style="background: var(--mint);">⚙</i>Hardware</h3>
-          <ul><li>Arduino</li><li>ESP32</li><li>Raspberry Pi</li><li>Betaflight</li></ul>
-        </div>
+        {% endfor %}
       </div>
     </div>
   </section>
@@ -372,22 +355,16 @@
     <div class="wrap">
       <div class="sec-head reveal"><span class="sec-num">04</span><h2>Experience</h2></div>
       <div class="timeline">
+        {% for e in d.experience %}
         <div class="t-item reveal">
-          <div class="t-date">2026</div>
+          <div class="t-date">{{ e.date | escape }}</div>
           <div class="card">
-            <h3>Hackathon 2026</h3>
-            <div class="where">Team DedSec</div>
-            <p>Co-developed HoneyGate in a four-person team: a checkpoint and rollback layer that makes autonomous coding agents safe to run on real files.</p>
+            <h3>{{ e.title | escape }}</h3>
+            {% if e.organisation and e.organisation != "" %}<div class="where">{{ e.organisation | escape }}</div>{% endif %}
+            <p>{{ e.description | escape }}</p>
           </div>
         </div>
-        <div class="t-item reveal">
-          <div class="t-date">2026 – now</div>
-          <div class="card">
-            <h3>Electrical &amp; Electronics Engineering</h3>
-            <div class="where">First year</div>
-            <p>Undergraduate degree in Electrical and Electronics Engineering, alongside personal projects in software, machine learning and electronics.</p>
-          </div>
-        </div>
+        {% endfor %}
       </div>
     </div>
   </section>
@@ -396,18 +373,21 @@
   <section class="contact" id="contact">
     <div class="wrap">
       <h2 class="reveal">Let's build<br/>something <span class="y">together.</span></h2>
-      <p class="reveal">I'm open to collaborating on hackathons, hardware builds and open-source software. If you have an idea, an opportunity or a question, I'd be glad to hear from you.</p>
+      <p class="reveal">{{ d.contact_text | escape }}</p>
+      {% if d.email and d.email != "" %}
       <div class="ctas reveal">
-        <a class="btn" href="mailto:akshalalex@outlook.com">✉ akshalalex@outlook.com</a>
-        <button class="btn alt" id="copyEmail" data-email="akshalalex@outlook.com">Copy email</button>
+        <a class="btn" href="mailto:{{ d.email | escape }}">✉ {{ d.email | escape }}</a>
+        <button class="btn alt" id="copyEmail" data-email="{{ d.email | escape }}">Copy email</button>
       </div>
+      {% endif %}
       <div class="socials reveal">
-        <a href="https://github.com/NotAkshaltz" target="_blank" rel="noopener">GitHub ↗</a>
+        {% for l in d.links %}<a href="{{ l.url | escape }}" target="_blank" rel="noopener">{{ l.label | escape }} ↗</a>
+        {% endfor %}
       </div>
     </div>
   </section>
 
-  <footer>© <span id="year"></span> Akshal Alex</footer>
+  <footer>© <span id="year"></span> {{ d.name | escape }}</footer>
   <div class="toast" id="toast">Email copied!</div>
 
   <script>
@@ -428,7 +408,8 @@
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
     // Copy email
-    document.getElementById('copyEmail').addEventListener('click', async e => {
+    const copyBtn = document.getElementById('copyEmail');
+    if (copyBtn) copyBtn.addEventListener('click', async e => {
       try { await navigator.clipboard.writeText(e.currentTarget.dataset.email); } catch {}
       const t = document.getElementById('toast');
       t.classList.add('show');

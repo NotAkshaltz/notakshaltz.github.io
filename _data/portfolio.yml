@@ -1,0 +1,114 @@
+# All the text on the portfolio lives here.
+# Easiest way to edit: app.pagescms.org (sign in with GitHub, open this repo).
+
+name: Akshal Alex
+logo: akshal
+page_description: "Akshal Alex: first-year Electrical and Electronics Engineering student building software, machine learning and electronics projects."
+
+# ---------- Top of the page ----------
+badge: Open to collaborations
+headline: I turn ideas into working
+headline_underlined: things.
+intro: Electrical and Electronics Engineering student who builds across software and hardware, with a focus on Python, C and machine learning.
+sticker: ✦ CODE ✦ BUILD ✦ SHIP
+pill: EEE · Year 1
+
+# Words in the black scrolling banner
+banner:
+  - Python
+  - C
+  - C++
+  - Machine Learning
+  - Embedded Systems
+  - Raspberry Pi
+  - ESP32
+  - Git
+
+# ---------- About ----------
+about: |-
+  I'm a **first-year Electrical and Electronics Engineering student** who enjoys building things, whether that's software, electronics or something in between.
+
+  Most of my work is in **Python and C**, and I'm steadily building depth in **machine learning**. Recently I co-built HoneyGate at a hackathon, a safety layer that lets coding agents work on real files without breaking anything. I also enjoy hardware projects, including a tilt-rotor bicopter with custom flight-controller firmware.
+
+  I learn best by shipping real projects, and I'm always glad to team up on a hackathon, a hardware build or an open-source project.
+
+stats:
+  - label: Studying
+    value: EEE
+  - label: Year
+    value: First
+  - label: Focus
+    value: Software + ML
+  - label: Open to
+    value: Collaboration
+
+# ---------- Projects ----------
+projects:
+  - name: HoneyGate
+    category: Hackathon · Team DedSec
+    emoji: 🍯
+    color: yellow
+    description: An undo button for autonomous coding agents. HoneyGate records a verified checkpoint before every file change, logs each action the agent actually takes, and supports step-by-step rollback or restoring a single file to an earlier version.
+    tags:
+      - Python
+      - FastAPI
+      - React
+      - SQLite
+      - Ollama
+    links:
+      - label: Code
+        url: https://github.com/Team-Hackathon-NITCB26/Tathack-DedSec
+  - name: Tilt-rotor Bicopter Drone
+    category: Side project · Hardware
+    emoji: 🛸
+    color: blue
+    description: A tilt-rotor bicopter designed and built from scratch, with the frame, motors, ESCs and flight controller assembled, wired and tuned by hand. Currently developing a custom Betaflight build for a Raspberry Pi Pico 2 flight controller with a directly connected nRF24L01+ receiver.
+    tags:
+      - C
+      - Betaflight
+      - Raspberry Pi Pico 2
+      - nRF24L01+
+      - Arduino / ESP32
+    links: []
+
+# ---------- Skills ----------
+skills:
+  - title: Languages
+    icon: ⌨
+    color: yellow
+    items:
+      - Python
+      - C
+      - C++
+  - title: Software & ML
+    icon: ◆
+    color: pink
+    items:
+      - Machine Learning
+      - Git & GitHub
+  - title: Hardware
+    icon: ⚙
+    color: mint
+    items:
+      - Arduino
+      - ESP32
+      - Raspberry Pi
+      - Betaflight
+
+# ---------- Experience (newest first) ----------
+experience:
+  - date: "2026"
+    title: Hackathon 2026
+    organisation: Team DedSec
+    description: "Co-developed HoneyGate in a four-person team: a checkpoint and rollback layer that makes autonomous coding agents safe to run on real files."
+  - date: 2026 – now
+    title: Electrical & Electronics Engineering
+    organisation: First year
+    description: Undergraduate degree in Electrical and Electronics Engineering, alongside personal projects in software, machine learning and electronics.
+
+# ---------- Contact ----------
+contact_text: I'm open to collaborating on hackathons, hardware builds and open-source software. If you have an idea, an opportunity or a question, I'd be glad to hear from you.
+email: akshalalex@outlook.com
+links:
+  - label: GitHub
+    url: https://github.com/NotAkshaltz
