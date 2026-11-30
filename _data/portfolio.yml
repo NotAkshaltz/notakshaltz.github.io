@@ -103,7 +103,7 @@ skills:
 experience:
   - date: "2026"
     title: NIT Calicut Hackathon 2026
-    organisation: Team DedSec
+    organisation: Team DedSec (Finalist)
     description: >-
       Co-developed HoneyGate in a four-person team: a checkpoint and rollback
       layer that makes autonomous coding agents safe to run on real files.
